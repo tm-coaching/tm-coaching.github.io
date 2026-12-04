@@ -235,7 +235,7 @@
     padding:38px 30px; box-shadow:var(--shadow);
     display:flex; flex-direction:column; position:relative; overflow:hidden;
   }
-  .price-card > *:not(.splat):not(.pop){position:relative; z-index:1;}
+  .price-card > *:not(.splat):not(.pop):not(.reveal-layer){position:relative; z-index:1;}
   .price-card.highlight{
     background:var(--night); color:#fff;
   }
@@ -505,6 +505,25 @@
       background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(51,200,255,.18), rgba(122,44,240,.12) 35%, rgba(255,45,149,.08) 55%, transparent 72%);
     }
   }
+  /* ---------- Tarifs : reveal liquide en cercle sous le curseur ---------- */
+  .price-card .reveal-layer{
+    position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
+    padding:38px 30px; display:flex; flex-direction:column;
+    background:var(--night); color:#fff;
+    -webkit-mask-image:radial-gradient(circle 0 at 50% 50%,#000,transparent); mask-image:radial-gradient(circle 0 at 50% 50%,#000,transparent);
+  }
+  .price-card .reveal-layer .tag, .price-card .reveal-layer .per{color:rgba(255,255,255,.7);}
+  .price-card .reveal-layer p.desc{color:rgba(255,255,255,.85);}
+  .price-card .reveal-layer .amount{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .price-card .reveal-layer .dist-tiers li{color:rgba(255,255,255,.75); border-bottom-color:rgba(255,255,255,.15);}
+  .price-card .reveal-layer .dist-tiers b{color:#fff;}
+  .price-card .reveal-layer .btn-secondary{color:#fff; box-shadow:inset 0 0 0 2px #fff;}
+  .price-card.highlight .reveal-layer{background:var(--grad);}
+  .price-card.highlight .reveal-layer .amount{background:none; color:#fff;}
+  .price-card.highlight .reveal-layer .tag, .price-card.highlight .reveal-layer .per, .price-card.highlight .reveal-layer p.desc{color:rgba(255,255,255,.92);}
+  .price-card.highlight .reveal-layer .btn-primary{background:#fff; color:var(--ink);}
+  .price-card .reveal-layer .btn::before{display:none;}
+  @media (prefers-reduced-motion: reduce){ .price-card .reveal-layer{display:none;} }
 </style>
 </head>
 <body>
@@ -927,6 +946,55 @@
       el.style.setProperty('--my',(e.clientY-r.top)+'px');
     });
   });
+  /* ----- Tarifs : reveal liquide en cercle (souris, toucher, animation au défilement sur mobile) ----- */
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const hoverable=window.matchMedia('(hover:hover)').matches;
+    document.querySelectorAll('#formules .price-card').forEach(card=>{
+      const layer=document.createElement('div');
+      layer.className='reveal-layer'; layer.setAttribute('aria-hidden','true'); layer.inert=true;
+      [...card.children].forEach(c=>layer.appendChild(c.cloneNode(true)));
+      layer.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+      layer.querySelectorAll('a,button').forEach(n=>n.setAttribute('tabindex','-1'));
+      card.appendChild(layer);
+      /* une tête + 3 gouttes qui suivent avec retard = effet liquide */
+      const pts=[0,1,2,3].map(()=>({x:0,y:0})), lag=[.28,.22,.17,.13], size=[1,.72,.52,.36];
+      let tx=0, ty=0, r=0, tr=0, raf=0, auto=null;
+      const MAXR=()=>Math.max(95,Math.min(150,card.offsetWidth*.32));
+      function frame(t){
+        if(auto){ const k=Math.min(1,(t-auto.t0)/auto.d), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+          tx=card.offsetWidth*(.1+.8*e); ty=card.offsetHeight*(.3+.4*Math.sin(e*Math.PI));
+          tr=k<.85?MAXR():0; if(k>=1) auto=null; }
+        let px=tx, py=ty;
+        pts.forEach((p,i)=>{ p.x+=(px-p.x)*lag[i]; p.y+=(py-p.y)*lag[i]; px=p.x; py=p.y; });
+        r+=(tr-r)*.14;
+        const wob=1+Math.sin(t/180)*.03;
+        const m=pts.map((p,i)=>`radial-gradient(circle ${Math.max(0,r*size[i]*wob).toFixed(1)}px at ${p.x.toFixed(1)}px ${p.y.toFixed(1)}px,#000 98.5%,transparent 100%)`).join(',');
+        layer.style.webkitMaskImage=m; layer.style.maskImage=m;
+        if(tr===0 && r<.5 && !auto){ r=0; layer.style.webkitMaskImage=layer.style.maskImage=''; raf=0; return; }
+        raf=requestAnimationFrame(frame);
+      }
+      const run=()=>{ if(!raf) raf=requestAnimationFrame(frame); };
+      const place=(x,y,jump)=>{ const b=card.getBoundingClientRect(); tx=x-b.left; ty=y-b.top; if(jump) pts.forEach(p=>{p.x=tx;p.y=ty;}); };
+      if(hoverable){
+        card.addEventListener('pointerenter',e=>{ if(e.pointerType!=='mouse') return; place(e.clientX,e.clientY,r<1); tr=MAXR(); run(); });
+        card.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; place(e.clientX,e.clientY); tr=MAXR(); run(); });
+        card.addEventListener('pointerleave',()=>{ tr=0; run(); });
+      }
+      /* tactile : le cercle suit le doigt puis se referme */
+      let tOut;
+      card.addEventListener('touchstart',e=>{ const t=e.touches[0]; auto=null; place(t.clientX,t.clientY,r<1); tr=MAXR(); clearTimeout(tOut); run(); },{passive:true});
+      card.addEventListener('touchmove',e=>{ const t=e.touches[0]; place(t.clientX,t.clientY); },{passive:true});
+      card.addEventListener('touchend',()=>{ clearTimeout(tOut); tOut=setTimeout(()=>{tr=0; run();},450); },{passive:true});
+      /* mobile : un passage doux du cercle la première fois que la carte apparaît */
+      if(!hoverable && 'IntersectionObserver' in window){
+        const io=new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting && en.intersectionRatio>.6){
+          io.disconnect(); setTimeout(()=>{ if(r>1) return; auto={t0:performance.now(),d:1800};
+            pts.forEach(p=>{p.x=card.offsetWidth*.1;p.y=card.offsetHeight*.3;}); run(); },350); } }); },{threshold:[.6]});
+        io.observe(card);
+      }
+    });
+  })();
   /* ----- Formulaire : envoi réel par email (FormSubmit) ----- */
   document.getElementById('contact-form').addEventListener('submit', async function(e){
     e.preventDefault();
