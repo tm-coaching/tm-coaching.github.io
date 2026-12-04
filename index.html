@@ -505,6 +505,29 @@
       background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(51,200,255,.18), rgba(122,44,240,.12) 35%, rgba(255,45,149,.08) 55%, transparent 72%);
     }
   }
+  /* ---------- Tarifs : carrousel cylindrique 3D ---------- */
+  .cyl{--w:290px; --h:380px; position:relative; overflow:hidden; padding:10px 0 4px; margin:0 -20px;}
+  .cyl-stage{height:calc(var(--h) + 40px); perspective:1300px; perspective-origin:50% 45%; display:flex; align-items:center; justify-content:center; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none;}
+  .cyl-stage.dragging{cursor:grabbing;}
+  .cyl-ring{position:relative; width:var(--w); height:var(--h); transform-style:preserve-3d; transition:transform .9s cubic-bezier(.22,1,.36,1);}
+  .cyl-stage.dragging .cyl-ring{transition:none;}
+  .price-card.cyl-face{position:absolute; inset:0; padding:30px 26px; backface-visibility:hidden; -webkit-backface-visibility:hidden; transition:opacity .6s ease, box-shadow .3s ease, background .3s ease; box-shadow:0 1px 2px rgba(22,19,28,.05), 0 18px 40px rgba(122,44,240,.12);}
+  .price-card.cyl-face.highlight{box-shadow:0 18px 44px rgba(122,44,240,.30);}
+  .price-card.cyl-face .amount{font-size:52px;}
+  .price-card.cyl-face .tag{margin-bottom:16px;}
+  .price-card.cyl-face p.desc{margin-bottom:20px;}
+  .price-card.cyl-face:hover{backdrop-filter:none!important; -webkit-backdrop-filter:none!important;}
+  .price-card.cyl-face:not(.front){cursor:pointer;}
+  .price-card.cyl-face:not(.front) .btn{pointer-events:none;}
+  .cyl-nav{display:flex; align-items:center; justify-content:center; gap:18px; margin-top:6px;}
+  .cyl-btn{width:46px; height:46px; border-radius:50%; border:0; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s ease, background .2s ease;}
+  .cyl-btn svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round;}
+  .cyl-btn:hover{background:var(--violet); transform:scale(1.06);}
+  .cyl-dots{display:flex; gap:8px;}
+  .cyl-dots span{width:8px; height:8px; border-radius:8px; background:rgba(22,19,28,.18); transition:width .3s ease, background .3s ease;}
+  .cyl-dots span.on{width:26px; background:var(--grad);}
+  @media(max-width:600px){ .cyl{--w:250px; --h:360px;} .price-card.cyl-face{padding:26px 22px;} .price-card.cyl-face .amount{font-size:46px;} }
+  @media (prefers-reduced-motion: reduce){ .cyl-ring{transition:none;} }
 </style>
 </head>
 <body>
@@ -606,26 +629,57 @@
       <h2>Un tarif simple et <span class="grad-text">transparent</span></h2>
       <p><strong>Séance découverte : 50 €, remboursée si tu t'engages avec moi ensuite.</strong> Une question ? Écris-moi via le formulaire ou sur WhatsApp.</p>
     </div>
-    <div class="pricing-grid reveal">
-      <div class="price-card highlight on-dark">
-        <div class="tag">Individuel</div>
-        <div class="amount">50€</div>
-        <div class="per">la séance d'1 h</div>
-        <p class="desc">Un suivi 100% sur mesure, chez toi, avec moi à chaque séance.</p>
-        <a href="#contact" class="btn btn-primary" data-formule="Individuel — 50€">Réserver</a>
+    <div class="cyl reveal" role="region" aria-roledescription="carrousel" aria-label="Tarifs">
+      <div class="cyl-stage">
+        <div class="cyl-ring">
+          <div class="price-card cyl-face highlight on-dark" role="group" aria-roledescription="tarif" aria-label="1 sur 6 : Individuel, 50 €">
+            <div class="tag">Individuel</div>
+            <div class="amount">50€</div>
+            <div class="per">la séance d'1 h</div>
+            <p class="desc">Un suivi 100% sur mesure, chez toi, avec moi à chaque séance.</p>
+            <a href="#contact" class="btn btn-primary" data-formule="Individuel — 50€">Réserver</a>
+          </div>
+          <div class="price-card cyl-face highlight on-dark" role="group" aria-roledescription="tarif" aria-label="2 sur 6 : Séance découverte, 50 €">
+            <div class="tag">Séance découverte</div>
+            <div class="amount">50€</div>
+            <div class="per">remboursée si tu t'engages</div>
+            <p class="desc">On fait le point sur tes objectifs et on s'entraîne ensemble, chez toi.</p>
+            <a href="#contact" class="btn btn-primary" data-formule="Individuel — 50€">Réserver</a>
+          </div>
+          <div class="price-card cyl-face" role="group" aria-roledescription="tarif" aria-label="3 sur 6 : À distance · 2 / semaine, 64 €">
+            <div class="tag">À distance · 2 / semaine</div>
+            <div class="amount">64€</div>
+            <div class="per">par mois, engagement 3 mois</div>
+            <p class="desc">Ton programme sur mesure en autonomie, avec mon suivi sur WhatsApp.</p>
+            <a href="#contact" class="btn btn-secondary" data-formule="Suivi à distance — au mois">Me lancer</a>
+          </div>
+          <div class="price-card cyl-face" role="group" aria-roledescription="tarif" aria-label="4 sur 6 : À distance · 3 / semaine, 90 €">
+            <div class="tag">À distance · 3 / semaine</div>
+            <div class="amount">90€</div>
+            <div class="per">par mois, engagement 3 mois</div>
+            <p class="desc">3 séances par semaine sur mesure, avec mon suivi sur WhatsApp.</p>
+            <a href="#contact" class="btn btn-secondary" data-formule="Suivi à distance — au mois">Me lancer</a>
+          </div>
+          <div class="price-card cyl-face" role="group" aria-roledescription="tarif" aria-label="5 sur 6 : À distance · 4 / semaine, 105 €">
+            <div class="tag">À distance · 4 / semaine</div>
+            <div class="amount">105€</div>
+            <div class="per">par mois, engagement 3 mois</div>
+            <p class="desc">4 séances par semaine sur mesure, avec mon suivi sur WhatsApp.</p>
+            <a href="#contact" class="btn btn-secondary" data-formule="Suivi à distance — au mois">Me lancer</a>
+          </div>
+          <div class="price-card cyl-face" role="group" aria-roledescription="tarif" aria-label="6 sur 6 : À distance · illimité, 120 €">
+            <div class="tag">À distance · illimité</div>
+            <div class="amount">120€</div>
+            <div class="per">par mois, engagement 3 mois</div>
+            <p class="desc">5 séances et plus par semaine, avec mon suivi sur WhatsApp.</p>
+            <a href="#contact" class="btn btn-secondary" data-formule="Suivi à distance — au mois">Me lancer</a>
+          </div>
+        </div>
       </div>
-      <div class="price-card">
-        <div class="tag">Suivi à distance</div>
-        <div class="amount" style="font-size:38px;">dès 64€</div>
-        <div class="per">par mois, engagement 3 mois</div>
-        <p class="desc">Ton programme sur mesure à faire en autonomie, où que tu sois, avec mon suivi sur WhatsApp.</p>
-        <ul class="dist-tiers">
-          <li><span>2 séances / semaine</span><b>64 €</b></li>
-          <li><span>3 séances / semaine</span><b>90 €</b></li>
-          <li><span>4 séances / semaine</span><b>105 €</b></li>
-          <li><span>Illimité (5 et +)</span><b>120 €</b></li>
-        </ul>
-        <a href="#contact" class="btn btn-secondary" data-formule="Suivi à distance — au mois">Me lancer</a>
+      <div class="cyl-nav">
+        <button type="button" class="cyl-btn cyl-prev" aria-label="Tarif précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="cyl-dots" aria-hidden="true"></div>
+        <button type="button" class="cyl-btn cyl-next" aria-label="Tarif suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
   </div>
@@ -927,6 +981,63 @@
       el.style.setProperty('--my',(e.clientY-r.top)+'px');
     });
   });
+  /* ----- Tarifs : carrousel cylindrique (glisser, flèches, clavier, rotation auto) ----- */
+  (function(){
+    const root=document.querySelector('#formules .cyl'); if(!root) return;
+    const stage=root.querySelector('.cyl-stage'), ring=root.querySelector('.cyl-ring');
+    const faces=[...ring.querySelectorAll('.cyl-face')], N=faces.length, step=360/N;
+    const dotsBox=root.querySelector('.cyl-dots');
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    faces.forEach(()=>dotsBox.appendChild(document.createElement('span')));
+    const dots=[...dotsBox.children];
+    let angle=0, radius=0, timer=null, paused=false;
+    const cur=()=>((Math.round(-angle/step)%N)+N)%N;
+    function layout(){
+      const w=ring.offsetWidth; radius=Math.round(w/2/Math.tan(Math.PI/N))+28;
+      faces.forEach((f,i)=>{ f.style.transform=`rotateY(${i*step}deg) translateZ(${radius}px)`; });
+      render();
+    }
+    function render(){
+      ring.style.transform=`translateZ(${-radius}px) rotateY(${angle}deg)`;
+      const c=cur();
+      faces.forEach((f,i)=>{
+        let d=Math.abs(((i*step+angle)%360+540)%360-180); /* 0 = face avant */
+        f.style.opacity=d<1?1:d<=step+1?.55:.15;
+        const front=i===c; f.classList.toggle('front',front);
+        f.setAttribute('aria-hidden',front?'false':'true');
+        f.querySelectorAll('a').forEach(a=>a.tabIndex=front?0:-1);
+      });
+      dots.forEach((d,i)=>d.classList.toggle('on',i===c));
+    }
+    const go=k=>{ angle=-k*step; render(); };
+    const next=()=>go(Math.round(-angle/step)+1), prev=()=>go(Math.round(-angle/step)-1);
+    root.querySelector('.cyl-next').addEventListener('click',()=>{next(); hold();});
+    root.querySelector('.cyl-prev').addEventListener('click',()=>{prev(); hold();});
+    root.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){next(); hold();} if(e.key==='ArrowLeft'){prev(); hold();} });
+    /* cliquer une carte de côté la fait tourner devant */
+    faces.forEach((f,i)=>f.addEventListener('click',e=>{ if(f.classList.contains('front')) return; e.preventDefault();
+      const k=Math.round(-angle/step); let diff=((i-k)%N+N)%N; if(diff>N/2) diff-=N; go(k+diff); hold(); }));
+    /* glisser à la souris ou au doigt */
+    let sx=0, sa=0, drag=false, moved=false;
+    stage.addEventListener('pointerdown',e=>{ if(e.button>0) return; drag=true; moved=false; sx=e.clientX; sa=angle; stop(); });
+    window.addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-sx;
+      if(Math.abs(dx)>6 && !moved){ moved=true; stage.classList.add('dragging'); }
+      if(moved){ angle=sa+dx*(step/ (ring.offsetWidth*.9)); render(); } });
+    const end=()=>{ if(!drag) return; drag=false; stage.classList.remove('dragging'); if(moved){ go(Math.round(-angle/step)); } hold(); };
+    window.addEventListener('pointerup',end); window.addEventListener('pointercancel',end);
+    stage.addEventListener('click',e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+    /* rotation automatique douce, en pause au survol / au focus / hors écran */
+    function start(){ if(reduce||paused||timer) return; timer=setInterval(next,3800); }
+    function stop(){ clearInterval(timer); timer=null; }
+    let holdT; function hold(){ stop(); clearTimeout(holdT); holdT=setTimeout(start,7000); }
+    root.addEventListener('mouseenter',()=>{paused=true; stop();});
+    root.addEventListener('mouseleave',()=>{paused=false; start();});
+    root.addEventListener('focusin',()=>{paused=true; stop();});
+    root.addEventListener('focusout',()=>{paused=false; start();});
+    if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) start(); else stop(); }),{threshold:.4}).observe(root); } else start();
+    window.addEventListener('resize',layout);
+    layout();
+  })();
   /* ----- Formulaire : envoi réel par email (FormSubmit) ----- */
   document.getElementById('contact-form').addEventListener('submit', async function(e){
     e.preventDefault();
