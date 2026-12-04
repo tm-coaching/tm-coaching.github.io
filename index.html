@@ -545,6 +545,46 @@
   @media(max-width:900px){ .services-grid{gap:0;} a.service-card{padding:26px 0 24px;} }
   /* étapes du suivi à distance : sans cadre */
   .distance-steps{background:none; padding:0; border-radius:0;}
+  /* ---------- Site sans cadres ni bulles (demande de ted, 2026-12-04) ---------- */
+  .price-card, .zone-card, .contact-card, .faq-item, .about-card,
+  .price-card:hover, .zone-card:hover, .contact-card:hover, .faq-item:hover, .about-card:hover{
+    background:none!important; box-shadow:none!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; transform:none!important; border-radius:0!important;
+  }
+  .price-card::before, .zone-card::before, .faq-item::before, .about-card::before, .contact-card::before{display:none!important;}
+  /* menu : barre fine sur toute la largeur au lieu d'une bulle */
+  header{top:0;}
+  .nav{width:100%; max-width:none; border-radius:0; border:0; border-bottom:1px solid var(--line); box-shadow:none; padding:10px max(20px, calc((100% - 1100px)/2)); background:rgba(245,241,232,.9);}
+  /* tarifs : colonnes séparées par des traits */
+  .pricing-grid{gap:0 48px;}
+  .price-card{padding:34px 0 10px; border-top:1px solid rgba(22,19,28,.14); overflow:visible;}
+  .price-card.featured{border-top:0;}
+  .price-card.featured::after{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--grad); border:0;}
+  .price-card.featured .amount{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  @media(max-width:900px){ .pricing-grid{gap:20px;} }
+  /* zone */
+  .zone-card{padding:0; overflow:visible;}
+  .zone-towns{gap:4px 18px;}
+  .zone-towns span{background:none; border:0; border-radius:0; padding:4px 0; border-bottom:1.5px solid transparent; font-size:14.5px;}
+  .zone-towns span:hover{border-color:var(--ink);}
+  .zone-towns span.active{background:none; color:var(--violet); border-color:var(--violet);}
+  .zone-visual{border-radius:0;}
+  .map-hint{background:none; color:var(--ink); padding:0; border-radius:0; font-size:12px; text-shadow:0 0 6px #fff, 0 0 2px #fff;}
+  .map-caption{background:none!important; backdrop-filter:none; color:var(--ink); padding:0; border-radius:0; text-shadow:0 0 6px #fff, 0 0 2px #fff;}
+  /* contact + formulaire : champs soulignés */
+  .contact-card{padding:0; overflow:visible;}
+  .field input, .field select, .field textarea{background:transparent; border:0; border-bottom:1.5px solid rgba(22,19,28,.22); border-radius:0; padding:12px 0; font-size:16px;}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--violet); box-shadow:none;}
+  .field textarea{min-height:90px;}
+  /* FAQ : liste à traits */
+  .faq-list{gap:0;}
+  .faq-item{border:0!important; border-bottom:1px solid rgba(22,19,28,.14)!important; overflow:visible;}
+  .faq-item:first-child{border-top:1px solid rgba(22,19,28,.14)!important;}
+  .faq-item summary{padding:22px 0;}
+  .faq-item .faq-a{padding:0 0 22px;}
+  .faq-item summary .plus{background:none!important; width:auto; height:auto; border-radius:0; color:var(--ink)!important; font-size:22px;}
+  /* icônes sans pastille */
+  .service-icon, a.service-card .service-icon{background:none; border:0; border-radius:0; color:var(--ink); width:auto; height:auto; justify-content:flex-start;}
+  .service-icon svg{width:28px; height:28px;}
 </style>
 </head>
 <body>
@@ -674,7 +714,7 @@
       <p><strong>Séance découverte : 50 €, remboursée si tu t'engages avec moi ensuite.</strong> Une question ? Écris-moi via le formulaire ou sur WhatsApp.</p>
     </div>
     <div class="pricing-grid reveal">
-      <div class="price-card highlight on-dark">
+      <div class="price-card featured">
         <div class="tag">Suivi à distance</div>
         <div class="amount" style="font-size:38px;">dès 64€</div>
         <div class="per">par mois, engagement 3 mois</div>
