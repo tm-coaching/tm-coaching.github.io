@@ -259,6 +259,8 @@
   .dist-tiers{list-style:none; margin:-12px 0 24px; padding:0; font-size:13.5px;}
   .dist-tiers li{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid var(--line); color:var(--muted);}
   .dist-tiers b{color:var(--ink, #14101E); white-space:nowrap;}
+  .price-card.highlight .dist-tiers li{color:rgba(255,255,255,.75); border-bottom-color:rgba(255,255,255,.14);}
+  .price-card.highlight .dist-tiers b{color:#fff;}
 
   /* ---------- About ---------- */
   .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch;}
@@ -511,6 +513,23 @@
       background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(51,200,255,.18), rgba(122,44,240,.12) 35%, rgba(255,45,149,.08) 55%, transparent 72%);
     }
   }
+  /* ---------- Suivi à distance mis en avant ---------- */
+  .distance{background:var(--night); color:#fff; padding:100px 0;}
+  .distance-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:60px; align-items:start;}
+  @media(max-width:900px){ .distance{padding:72px 0;} .distance-grid{grid-template-columns:1fr; gap:44px;} }
+  .distance h2{font-size:clamp(28px,3.8vw,42px); font-weight:800; letter-spacing:-.02em; line-height:1.15; margin-bottom:18px;}
+  .distance-lead{font-size:17px; color:rgba(255,255,255,.8); margin-bottom:24px;}
+  .distance-list{list-style:none; padding:0; margin:0 0 30px;}
+  .distance-list li{position:relative; padding:9px 0 9px 32px; font-size:15.5px; color:rgba(255,255,255,.92); border-bottom:1px solid rgba(255,255,255,.1);}
+  .distance-list li::before{content:""; position:absolute; left:2px; top:14px; width:14px; height:8px; border-left:2.5px solid var(--pink); border-bottom:2.5px solid var(--pink); transform:rotate(-45deg);}
+  .distance-price{font-size:46px; font-weight:800; letter-spacing:-.03em; line-height:1; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .distance-price .from, .distance-price .per{font-size:16px; letter-spacing:0; font-weight:700; color:rgba(255,255,255,.75); -webkit-text-fill-color:rgba(255,255,255,.75);}
+  .distance-note{font-size:14px; color:rgba(255,255,255,.65); margin:8px 0 26px;}
+  .distance-steps{background:var(--night-2); border-radius:var(--radius); padding:34px 30px;}
+  .distance-steps h3{font-size:18px; font-weight:800; margin-bottom:10px;}
+  .distance-steps .step{padding:16px 0; border-top:1px solid rgba(255,255,255,.1);}
+  .distance-steps .step b{display:block; font-size:15.5px; margin-bottom:4px;}
+  .distance-steps .step span{font-size:14.5px; color:rgba(255,255,255,.72);}
 </style>
 </head>
 <body>
@@ -535,6 +554,7 @@
     </a>
     <nav class="nav-links">
       <a href="#services">Services</a>
+      <a href="#distance">À distance</a>
       <a href="#formules">Formules</a>
       <a href="#zone">Zone</a>
       <a href="#faq">FAQ</a>
@@ -547,11 +567,11 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>Coach sportif<br><span class="neon">à domicile.</span></h1>
-      <p class="hero-sub">Dans tout le 06 et l'est du Var, je viens chez toi avec le programme et le matériel qu'il faut, ou je te suis à distance sur WhatsApp. Tu progresses à ton rythme, sans te blesser.</p>
+      <h1>Coach sportif<br><span class="neon">chez toi ou à distance.</span></h1>
+      <p class="hero-sub">Dans le 06 et l'est du Var, je viens chez toi. Partout ailleurs, je te prépare ton programme et je te suis sur WhatsApp. Tu progresses à ton rythme, sans te blesser.</p>
       <div class="hero-ctas">
         <a href="#contact" class="btn btn-primary" data-formule="Individuel — 50€">Réserver une séance découverte</a>
-        <a href="#formules" class="btn btn-secondary">Voir les tarifs</a>
+        <a href="#distance" class="btn btn-secondary">Le suivi à distance</a>
       </div>
     </div>
     <div class="hero-visual reveal">
@@ -594,6 +614,34 @@
   </div>
 </section>
 
+<section id="distance" class="distance on-dark">
+  <div class="wrap distance-grid">
+    <div>
+      <h2>Le suivi à distance : <span class="grad-text">ton coach, où que tu sois.</span></h2>
+      <p class="distance-lead">Tu t'entraînes quand tu veux, où tu veux : chez toi, en salle ou en vacances. Moi, je te prépare chaque semaine des séances faites pour toi et je reste avec toi sur WhatsApp.</p>
+      <ul class="distance-list">
+        <li>Un programme sur mesure, revu chaque semaine selon tes retours</li>
+        <li>Tes vidéos corrigées : tu filmes, je te dis quoi ajuster</li>
+        <li>Mes réponses sur WhatsApp quand tu as une question</li>
+        <li>Des séances adaptées à ton matériel, même sans rien</li>
+      </ul>
+      <div class="distance-price"><span class="from">dès</span> 64 € <span class="per">par mois</span></div>
+      <p class="distance-note">De 2 séances par semaine à l'illimité, engagement 3 mois.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary" data-formule="Suivi à distance — au mois">Commencer mon suivi</a>
+        <a href="#formules" class="btn btn-secondary">Voir les formules</a>
+      </div>
+    </div>
+    <div class="distance-steps">
+      <h3>Comment ça se passe</h3>
+      <div class="step"><b>On fait le point</b><span>Un appel pour parler de ton objectif, de ton niveau et du matériel que tu as.</span></div>
+      <div class="step"><b>Je te prépare ta semaine</b><span>Je t'envoie tes séances sur WhatsApp, avec les charges et les consignes.</span></div>
+      <div class="step"><b>Tu t'entraînes et tu m'envoies tes retours</b><span>Tes ressentis et tes vidéos sur WhatsApp.</span></div>
+      <div class="step"><b>J'ajuste</b><span>Le programme évolue avec toi, semaine après semaine.</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="formules">
   <div class="wrap">
     <div class="section-head reveal">
@@ -602,13 +650,6 @@
     </div>
     <div class="pricing-grid reveal">
       <div class="price-card highlight on-dark">
-        <div class="tag">Individuel</div>
-        <div class="amount">50€</div>
-        <div class="per">la séance d'1 h</div>
-        <p class="desc">Un suivi sur mesure, chez toi, avec moi à chaque séance.</p>
-        <a href="#contact" class="btn btn-primary" data-formule="Individuel — 50€">Réserver</a>
-      </div>
-      <div class="price-card">
         <div class="tag">Suivi à distance</div>
         <div class="amount" style="font-size:38px;">dès 64€</div>
         <div class="per">par mois, engagement 3 mois</div>
@@ -619,7 +660,14 @@
           <li><span>4 séances / semaine</span><b>105 €</b></li>
           <li><span>Illimité (5 et +)</span><b>120 €</b></li>
         </ul>
-        <a href="#contact" class="btn btn-secondary" data-formule="Suivi à distance — au mois">Me lancer</a>
+        <a href="#contact" class="btn btn-primary" data-formule="Suivi à distance — au mois">Me lancer</a>
+      </div>
+      <div class="price-card">
+        <div class="tag">Individuel</div>
+        <div class="amount">50€</div>
+        <div class="per">la séance d'1 h</div>
+        <p class="desc">Un suivi sur mesure, chez toi, avec moi à chaque séance.</p>
+        <a href="#contact" class="btn btn-secondary" data-formule="Individuel — 50€">Réserver</a>
       </div>
     </div>
   </div>
