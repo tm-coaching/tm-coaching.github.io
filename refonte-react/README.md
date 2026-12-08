@@ -4,13 +4,11 @@ Nouvelle version du site, faite sur le modèle de prompt envoyé par Teddy le 20
 (écran de chargement 0 à 100, barre du haut fixe, sections plein écran en cartes arrondies,
 photo partagée entre les cartes, apparition en cascade, noir et blanc, police Open Sauce One).
 
-2026-12-08, retour de Teddy (« trop chargé », « une info à la fois sur l'écran ») : la page est une suite
-d'écrans plein écran, un seul message chacun, et le défilement se cale sur chaque écran
-(`scroll-snap-type: y mandatory` + `snap-start snap-always`) : accueil, à domicile, en salle, à distance,
-le coach, la zone, la première séance, puis le contact (seul écran plus haut que la fenêtre, il défile
-librement jusqu'au pied de page). Les détails retirés (tarifs du suivi à distance selon le nombre de séances,
-liste des villes, mosaïque de cartes) peuvent revenir sur demande. Photo d'accueil : zoom sur Teddy quand
-l'écran est en hauteur (téléphone), visage au tiers haut sur ordinateur.
+2026-12-08 : Teddy a essayé une version « un message par écran » (commit 761f903), puis a demandé de garder
+la mise en page du 2026-12-07 « en plus épuré » et sans aucun prix. Version actuelle : même mise en page
+(barres + grande carte qui partagent la photo, mosaïque du coach, à distance, contact), chaque carte réduite
+à son titre (au plus une petite phrase), aucun prix affiché (la valeur envoyée par le formulaire reste
+« Individuel — 50€ » pour la routine des RDV), photo d'accueil recentrée, défilement calé sur chaque section.
 
 **Pas en ligne** : le site en ligne reste `index.html` à la racine du dépôt (branche `main`).
 
