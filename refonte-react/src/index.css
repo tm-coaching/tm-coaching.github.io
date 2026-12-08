@@ -47,8 +47,11 @@
     margin: 0;
     padding: 0;
   }
+  /* Un écran à la fois : le défilement se cale sur chaque section (snap-start).
+     La section contact, plus haute que l'écran, se fait défiler librement. */
   html {
     scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
