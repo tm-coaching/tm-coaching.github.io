@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { CSSProperties, FormEvent, MouseEvent as ReactMouseEvent, ReactNode, RefObject } from 'react';
+import type { CSSProperties, MouseEvent as ReactMouseEvent, RefObject } from 'react';
 import heroImg from './assets/hero.webp';
 import coachImg from './assets/coach.webp';
-import distanceImg1 from './assets/distance.webp';
-import distanceImg2 from './assets/distance-2.webp';
-import distanceTallImg from './assets/salle.webp';
+import salleImg from './assets/salle.webp';
 
 /* ------------------------------------------------------------------ */
 /* Infos de contact                                                    */
@@ -18,50 +16,23 @@ const EMAIL = 'TMcoaching4@gmail.com';
 const INSTAGRAM = 'https://instagram.com/ted.mlb';
 const GOOGLE_REVIEW = 'https://g.page/r/CeOK8ReADjn1ECE/review';
 const LEGAL = 'https://tm-coaching.github.io/mentions-legales.html';
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`;
-/* Le formulaire n'envoie de vraies demandes que depuis le site en ligne (pas depuis un aperçu). */
-const LIVE_HOST = 'tm-coaching.github.io';
-
-/* value : texte reçu tel quel dans l'email FormSubmit, lu par la routine qui crée les rendez-vous : ne pas le changer.
-   label : ce que voit le visiteur. Aucun prix affiché sur le site (demande de Teddy, 2026-12-08). */
-const FORMULES = [
-  { value: 'Individuel — 50€', label: 'Séance individuelle' },
-  { value: 'Suivi à distance — au mois', label: 'Suivi à distance' },
-  { value: 'Autre demande', label: 'Autre demande' },
-] as const;
-type Formule = (typeof FORMULES)[number]['value'];
-const INDIVIDUEL: Formule = FORMULES[0].value;
-const DISTANCE: Formule = FORMULES[1].value;
-
 const NAV_LINKS = [
   { href: '#accueil', label: 'Accueil' },
   { href: '#coach', label: 'Le coach' },
   { href: '#formules', label: 'Formules' },
-  { href: '#distance', label: 'À distance' },
   { href: '#contact', label: 'Contact' },
 ];
 
 const FEATURES = [
   { label: 'Coaching à domicile', href: '#formules' },
   { label: 'Coaching en salle', href: '#formules' },
-  { label: 'Suivi à distance', href: '#distance' },
+  { label: 'Suivi à distance', href: '#formules' },
 ];
 
-type Service = { title: string; href: string; formule?: Formule };
-const SERVICES: Service[] = [
-  { title: 'Coaching\nà domicile', href: '#contact', formule: INDIVIDUEL },
-  { title: 'Coaching\nen salle', href: '#contact', formule: INDIVIDUEL },
-  { title: 'Suivi à\ndistance', href: '#distance' },
-  { title: 'Séance\ndécouverte', href: '#contact', formule: INDIVIDUEL },
-];
+/* Chaque formule mène à l'écran « Appelle-moi ». */
+const SERVICES = ['Coaching\nà domicile', 'Coaching\nen salle', 'Suivi à\ndistance', 'Séance\ndécouverte'];
 /* Carte mise en avant au départ : le suivi à distance. */
 const DEFAULT_SERVICE = 2;
-
-/* Email, Instagram et avis Google sont dans le pied de page. */
-const CONTACTS = [
-  { label: 'WhatsApp', value: 'Écris-moi directement', href: WHATSAPP, external: true },
-  { label: 'Téléphone', value: PHONE, href: PHONE_HREF, external: false },
-];
 
 /* Cadrage de la photo partagée par les cartes d'une section.
    x / y : partie de la photo gardée (0 = gauche/haut, 1 = droite/bas) ; zoom : agrandissement.
@@ -76,10 +47,10 @@ type Focal = {
 /* Visage de Teddy dans la photo d'accueil, et Teddy (en rouge) dans la photo de séance. */
 const HERO_FACE: [number, number] = [0.46, 0.52];
 const COACH_TEDDY: [number, number] = [0.85, 0.58];
-/* Visage au milieu de la grande carte (un peu au-dessus du centre, pour laisser la place au titre). */
+/* Visage au milieu de la grande carte, dans le haut : on voit Teddy jusqu'à la taille, les bras sur la barre. */
 const HERO_FOCAL: Record<'mobile' | 'desktop', Focal> = {
   mobile: { x: 0.5, y: 0.2, zoom: 1.3, anchor: { img: HERO_FACE, card: 3, at: [0.5, 0.3] } },
-  desktop: { x: 0.5, y: 0.48, zoom: 1.2, anchor: { img: HERO_FACE, card: 3, at: [0.5, 0.36] } },
+  desktop: { x: 0.5, y: 0.48, zoom: 1, anchor: { img: HERO_FACE, card: 3, at: [0.5, 0.26] } },
 };
 const COACH_FOCAL: Record<'mobile' | 'desktop', Focal> = {
   mobile: { x: 0.96, y: 1, zoom: 1.45, anchor: { img: COACH_TEDDY, card: 1, at: [0.5, 0.5] } },
@@ -96,6 +67,9 @@ const SNAP = 'snap-start snap-always';
 const SCREEN_H = 'min-h-[calc(100svh-68px)] md:h-[calc(100svh-85px)] md:min-h-[600px]';
 /* Contact : au moins un écran, peut dépasser (formulaire + pied de page). */
 const SCREEN_MIN_H = 'min-h-[calc(100svh-68px)] md:min-h-[calc(100svh-85px)]';
+/* Numéro de téléphone en très grand, sur une seule ligne. */
+const PHONE_BIG =
+  'text-[length:clamp(1.75rem,10.5vw,5rem)] md:text-[length:clamp(2rem,calc((100vw_-_288px)/14.5),6rem)] font-bold tracking-tight leading-none whitespace-nowrap tabular-nums';
 
 /* ------------------------------------------------------------------ */
 /* Hooks                                                               */
@@ -483,7 +457,7 @@ function Navbar({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   );
 }
 
-function MenuOverlay({ open, onClose, onPick }: { open: boolean; onClose: () => void; onPick: (f: Formule) => void }) {
+function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   const go = (hash: string) => (e: ReactMouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     onClose();
@@ -524,18 +498,11 @@ function MenuOverlay({ open, onClose, onPick }: { open: boolean; onClose: () => 
             className={`mt-8 pt-8 border-t border-neutral-200 ${enter}`}
             style={{ transitionDelay: open ? '450ms' : '0ms' }}
           >
-            <a href={PHONE_HREF} className="block text-sm font-semibold mb-4">
-              {PHONE}
-            </a>
             <a
-              href="#contact"
-              onClick={(e) => {
-                onPick(INDIVIDUEL);
-                go('#contact')(e);
-              }}
+              href={PHONE_HREF}
               className="block w-full px-6 py-4 bg-black rounded-full text-white text-sm font-semibold text-center hover:bg-neutral-800 transition-colors"
             >
-              Réserver une séance
+              Appeler le {PHONE}
             </a>
           </div>
         </div>
@@ -595,7 +562,7 @@ function HeroSection({ ready, isMobile }: { ready: boolean; isMobile: boolean })
 /* Section 2 : le coach et les formules                                */
 /* ------------------------------------------------------------------ */
 
-function CoachSection({ ready, isMobile, onPick }: { ready: boolean; isMobile: boolean; onPick: (f: Formule) => void }) {
+function CoachSection({ ready, isMobile }: { ready: boolean; isMobile: boolean }) {
   const ref = useRef<HTMLElement | null>(null);
   const mosaic = useMosaic(ref, coachImg, 4, isMobile ? COACH_FOCAL.mobile : COACH_FOCAL.desktop);
   const reveal = useStaggeredReveal(ref, 4, 0.15, ready);
@@ -657,19 +624,16 @@ function CoachSection({ ready, isMobile, onPick }: { ready: boolean; isMobile: b
               const on = active === i;
               return (
                 <a
-                  key={service.title}
-                  href={service.href}
+                  key={service}
+                  href="#contact"
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
-                  onClick={() => {
-                    if (service.formule) onPick(service.formule);
-                  }}
                   className={`flex-1 min-w-[calc(50%-4px)] md:min-w-0 rounded-xl md:rounded-2xl p-3 md:p-5 flex flex-col justify-between transition-colors duration-300 ${
                     on ? 'bg-white/90 backdrop-blur-md text-black' : 'bg-white/20 backdrop-blur-xl text-white'
                   }`}
                 >
                   <h3 className="text-xl md:text-[1.5rem] lg:text-[2.25rem] font-bold leading-[1.05] whitespace-pre-line">
-                    {service.title}
+                    {service}
                   </h3>
                   <span
                     aria-hidden="true"
@@ -690,292 +654,12 @@ function CoachSection({ ready, isMobile, onPick }: { ready: boolean; isMobile: b
 }
 
 /* ------------------------------------------------------------------ */
-/* Section 3 : suivi à distance                                        */
+/* Section 3 : me contacter (pas de formulaire : on m'appelle)         */
 /* ------------------------------------------------------------------ */
 
-function DistanceSection({ ready, onPick }: { ready: boolean; onPick: (f: Formule) => void }) {
+function ContactSection({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement | null>(null);
-  const reveal = useStaggeredReveal(ref, 3, 0.15, ready);
-  const pickDistance = () => onPick(DISTANCE);
-  return (
-    <section
-      id="distance"
-      ref={ref}
-      className={`relative ${SCREEN_H} w-full flex flex-col px-3 md:px-5 pt-1.5 md:pt-2 pb-1.5 md:pb-2 ${ANCHOR_OFFSET} ${SNAP}`}
-    >
-      <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-1.5 md:gap-2">
-        <div className="flex flex-col gap-1.5 md:gap-2 min-h-0">
-          <div
-            style={reveal[0]}
-            className="bg-stone-50 rounded-xl md:rounded-2xl p-5 md:p-7 md:flex-[1.2] md:min-h-0 flex flex-col justify-between gap-6"
-          >
-            <h2 className="text-[clamp(3rem,7vw,6.5rem)] font-bold leading-[0.95] tracking-tight">
-              Suivi à
-              <br />
-              distance
-            </h2>
-            <p className="text-sm md:text-base font-semibold leading-6 max-w-md text-neutral-700">
-              Ton programme sur mesure, où que tu sois.
-            </p>
-          </div>
-
-          <div style={reveal[1]} className="h-[220px] md:h-auto md:flex-1 md:min-h-0 flex gap-1.5 md:gap-2">
-            <img
-              src={distanceImg1}
-              alt="Teddy à l’entraînement, la barre sur les épaules"
-              loading="lazy"
-              decoding="async"
-              className="w-1/2 h-full min-h-0 object-cover object-[50%_25%] rounded-xl md:rounded-2xl"
-            />
-            <img
-              src={distanceImg2}
-              alt="Teddy à l’entraînement avec un medecine-ball"
-              loading="lazy"
-              decoding="async"
-              className="w-1/2 h-full min-h-0 object-cover object-[30%_30%] rounded-xl md:rounded-2xl"
-            />
-          </div>
-
-        </div>
-
-        <div
-          style={reveal[2]}
-          className="relative rounded-xl md:rounded-2xl overflow-hidden min-h-[560px] md:min-h-0 bg-stone-900"
-        >
-          <img
-            src={distanceTallImg}
-            alt="Teddy soulève une barre au-dessus de sa tête"
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
-          />
-          <div className="absolute bottom-3 left-3 right-3 md:bottom-5 md:left-5 md:right-5 flex gap-1.5 md:gap-2">
-            <a
-              href="#contact"
-              onClick={pickDistance}
-              className="group flex-1 h-32 md:h-44 bg-white rounded-xl md:rounded-2xl p-4 md:p-6 flex flex-col justify-between"
-            >
-              <ArrowCircle className="self-end" />
-              <span className="block text-lg md:text-2xl font-bold leading-tight md:leading-tight">
-                Réserver
-                <br />
-                mon appel
-              </span>
-            </a>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex-1 h-32 md:h-44 bg-white/20 backdrop-blur-xl rounded-xl md:rounded-2xl p-4 md:p-6 flex flex-col justify-between text-white"
-            >
-              <ArrowCircle tone="light" className="self-end" />
-              <span className="block text-lg md:text-2xl font-bold leading-tight md:leading-tight">
-                Écris-moi
-                <br />
-                sur WhatsApp
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Section 4 : contact et formulaire de RDV                            */
-/* ------------------------------------------------------------------ */
-
-type SendStatus =
-  | { kind: 'idle' }
-  | { kind: 'sending' }
-  | { kind: 'ok' }
-  | { kind: 'preview' }
-  | { kind: 'error'; mailto: string };
-
-const FIELD =
-  'w-full bg-transparent border-0 border-b border-black/25 rounded-none px-0 py-2 text-base text-black placeholder:text-neutral-400 focus:outline-none focus:border-black transition-colors';
-const LABEL = 'block text-xs font-semibold text-neutral-600';
-
-function ContactForm({ formule, onFormule }: { formule: Formule; onFormule: (f: Formule) => void }) {
-  const [status, setStatus] = useState<SendStatus>({ kind: 'idle' });
-
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    if (data.get('_honey')) return;
-    if (window.location.hostname !== LIVE_HOST) {
-      setStatus({ kind: 'preview' });
-      return;
-    }
-    setStatus({ kind: 'sending' });
-    try {
-      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
-      const json: { success?: string | boolean; message?: string } = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === 'false' || json.success === false) throw new Error(json.message || 'Erreur');
-      setStatus({ kind: 'ok' });
-      form.reset();
-      onFormule(INDIVIDUEL);
-    } catch {
-      const body = encodeURIComponent(
-        [...data.entries()]
-          .filter(([key]) => !key.startsWith('_'))
-          .map(([key, value]) => `${key} : ${String(value)}`)
-          .join('\n'),
-      );
-      setStatus({ kind: 'error', mailto: `mailto:${EMAIL}?subject=Demande%20de%20RDV&body=${body}` });
-    }
-  }
-
-  let message: ReactNode = null;
-  if (status.kind === 'ok') message = 'Merci ! Ta demande est bien envoyée, je te recontacte très vite pour fixer ton RDV.';
-  if (status.kind === 'preview') message = 'Aperçu : le formulaire enverra les demandes une fois le site en ligne.';
-  if (status.kind === 'error')
-    message = (
-      <>
-        L’envoi n’a pas fonctionné.{' '}
-        <a href={status.mailto} className="underline underline-offset-2">
-          Clique ici pour m’envoyer ta demande par email
-        </a>
-        .
-      </>
-    );
-
-  return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5 md:gap-6">
-      <input type="hidden" name="_subject" value="Nouvelle demande de RDV — TM Coaching" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input
-        type="text"
-        name="_honey"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="absolute -left-[9999px] w-px h-px opacity-0"
-      />
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
-        <div>
-          <label htmlFor="prenom" className={LABEL}>
-            Prénom
-          </label>
-          <input id="prenom" name="Prénom" type="text" required autoComplete="given-name" className={FIELD} />
-        </div>
-        <div>
-          <label htmlFor="nom" className={LABEL}>
-            Nom
-          </label>
-          <input id="nom" name="Nom" type="text" required autoComplete="family-name" className={FIELD} />
-        </div>
-        <div>
-          <label htmlFor="tel" className={LABEL}>
-            Téléphone
-          </label>
-          <input
-            id="tel"
-            name="Téléphone"
-            type="tel"
-            required
-            pattern="[0-9+ .\(\)\-]{10,20}"
-            title="Un numéro de téléphone, par exemple 06 12 34 56 78"
-            autoComplete="tel"
-            className={FIELD}
-          />
-        </div>
-        <div>
-          <label htmlFor="email" className={LABEL}>
-            Email
-          </label>
-          <input id="email" name="email" type="email" required autoComplete="email" className={FIELD} />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="formule" className={LABEL}>
-          Formule
-        </label>
-        <div className="relative">
-          <select
-            id="formule"
-            name="Formule"
-            value={formule}
-            onChange={(e) => onFormule(e.target.value as Formule)}
-            className={`${FIELD} appearance-none pr-8 cursor-pointer`}
-          >
-            {FORMULES.map((f) => (
-              <option key={f.value} value={f.value}>
-                {f.label}
-              </option>
-            ))}
-          </select>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 12 12"
-            fill="none"
-            className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 w-3 h-3"
-          >
-            <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="dispo" className={LABEL}>
-          Tes dispos pour un appel
-        </label>
-        <input
-          id="dispo"
-          name="Disponibilités pour l'appel"
-          type="text"
-          required
-          placeholder="Ex : lundi après 18 h"
-          className={FIELD}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="message" className={LABEL}>
-          Message (facultatif)
-        </label>
-        <textarea id="message" name="Message" rows={2} className={`${FIELD} resize-y`} />
-      </div>
-
-      <div role="status" aria-live="polite" className="text-sm font-semibold empty:hidden">
-        {message}
-      </div>
-
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <p className="text-xs text-neutral-600 leading-5">
-          Tes infos servent uniquement à te recontacter.{' '}
-          <a href={`${LEGAL}#confidentialite`} className="underline underline-offset-2 hover:text-black">
-            Confidentialité
-          </a>
-        </p>
-        <button
-          type="submit"
-          disabled={status.kind === 'sending'}
-          className="shrink-0 px-8 py-4 bg-black rounded-full text-white text-sm font-semibold hover:bg-neutral-800 transition-colors disabled:opacity-60"
-        >
-          {status.kind === 'sending' ? 'Envoi...' : 'Demander mon RDV'}
-        </button>
-      </div>
-    </form>
-  );
-}
-
-function ContactSection({
-  ready,
-  formule,
-  onFormule,
-}: {
-  ready: boolean;
-  formule: Formule;
-  onFormule: (f: Formule) => void;
-}) {
-  const ref = useRef<HTMLElement | null>(null);
-  const reveal = useStaggeredReveal(ref, 3, 0.1, ready);
+  const reveal = useStaggeredReveal(ref, 2, 0.15, ready);
   return (
     <section
       id="contact"
@@ -983,42 +667,63 @@ function ContactSection({
       className={`relative ${SCREEN_MIN_H} w-full flex flex-col px-3 md:px-5 pt-1.5 md:pt-2 ${ANCHOR_OFFSET} ${SNAP}`}
     >
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-1.5 md:gap-2">
-        <div className="flex flex-col gap-1.5 md:gap-2">
-          <div
-            style={reveal[0]}
-            className="bg-stone-50 rounded-xl md:rounded-2xl p-5 md:p-7 flex flex-col justify-between gap-8 md:flex-1"
-          >
+        <div
+          style={reveal[0]}
+          className="bg-black text-white rounded-xl md:rounded-2xl p-5 md:p-7 min-h-[400px] md:min-h-0 flex flex-col justify-between gap-10"
+        >
+          <div>
             <h2 className="text-[clamp(3rem,7vw,6.5rem)] font-bold leading-[0.95] tracking-tight">
-              Prendre
+              Appelle-
               <br />
-              RDV
+              moi
             </h2>
-            <p className="text-sm md:text-base font-semibold leading-6 max-w-md text-neutral-700">
-              Laisse tes dispos, je te rappelle pour fixer ta séance.
+            <p className="mt-4 md:mt-6 text-sm md:text-base font-semibold text-white/80">
+              On en parle et on fixe ta première séance.
             </p>
           </div>
-          <div style={reveal[1]} className="bg-zinc-200 rounded-xl md:rounded-2xl px-5 md:px-7 py-1 md:py-2">
-            <ul className="divide-y divide-black/10">
-              {CONTACTS.map((contact) => (
-                <li key={contact.label}>
-                  <a
-                    href={contact.href}
-                    {...(contact.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="group flex items-center justify-between gap-4 py-3 md:py-4"
-                  >
-                    <span className="min-w-0">
-                      <span className="block text-xs font-semibold text-neutral-600">{contact.label}</span>
-                      <span className="block text-base md:text-lg font-bold truncate">{contact.value}</span>
-                    </span>
-                    <ArrowCircle size="sm" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <a href={PHONE_HREF} className="group flex items-end justify-between gap-4" aria-label={`Appeler le ${PHONE}`}>
+            <span className={PHONE_BIG}>{PHONE}</span>
+            <ArrowCircle tone="light" className="hidden md:flex mb-1" />
+          </a>
         </div>
-        <div style={reveal[2]} className="bg-stone-50 rounded-xl md:rounded-2xl p-5 md:p-7 flex flex-col justify-end">
-          <ContactForm formule={formule} onFormule={onFormule} />
+
+        <div
+          style={reveal[1]}
+          className="relative rounded-xl md:rounded-2xl overflow-hidden min-h-[480px] md:min-h-0 bg-stone-900"
+        >
+          <img
+            src={salleImg}
+            alt="Teddy soulève une barre au-dessus de sa tête dans une salle de CrossFit"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
+          />
+          <div className="absolute bottom-3 left-3 right-3 md:bottom-5 md:left-5 md:right-5 flex gap-1.5 md:gap-2">
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex-1 h-32 md:h-44 bg-white rounded-xl md:rounded-2xl p-4 md:p-6 flex flex-col justify-between"
+            >
+              <ArrowCircle className="self-end" />
+              <span className="block text-lg md:text-2xl font-bold leading-tight md:leading-tight">
+                Écris-moi
+                <br />
+                sur WhatsApp
+              </span>
+            </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="group flex-1 h-32 md:h-44 bg-white/20 backdrop-blur-xl rounded-xl md:rounded-2xl p-4 md:p-6 flex flex-col justify-between text-white"
+            >
+              <ArrowCircle tone="light" className="self-end" />
+              <span className="block text-lg md:text-2xl font-bold leading-tight md:leading-tight">
+                Écris-moi
+                <br />
+                par email
+              </span>
+            </a>
+          </div>
         </div>
       </div>
       <Footer />
@@ -1068,7 +773,6 @@ export default function App() {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on',
   );
   const [menuOpen, setMenuOpen] = useState(false);
-  const [formule, setFormule] = useState<Formule>(INDIVIDUEL);
 
   const onSplashExit = useCallback(() => setSplash('exiting'), []);
   const onSplashDone = useCallback(() => setSplash('off'), []);
@@ -1120,12 +824,11 @@ export default function App() {
     <div className="bg-white text-black">
       {splash !== 'off' && <Splash onExitStart={onSplashExit} onDone={onSplashDone} />}
       <Navbar open={menuOpen} onToggle={toggleMenu} />
-      <MenuOverlay open={menuOpen} onClose={closeMenu} onPick={setFormule} />
+      <MenuOverlay open={menuOpen} onClose={closeMenu} />
       <main>
         <HeroSection ready={ready} isMobile={isMobile} />
-        <CoachSection ready={ready} isMobile={isMobile} onPick={setFormule} />
-        <DistanceSection ready={ready} onPick={setFormule} />
-        <ContactSection ready={ready} formule={formule} onFormule={setFormule} />
+        <CoachSection ready={ready} isMobile={isMobile} />
+        <ContactSection ready={ready} />
       </main>
     </div>
   );
