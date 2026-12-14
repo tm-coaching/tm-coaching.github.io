@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import type { CSSProperties, MouseEvent as ReactMouseEvent, RefObject } from 'react';
 import heroImg from './assets/hero.webp';
 import coachImg from './assets/coach.webp';
-import salleImg from './assets/salle.webp';
+import dballImg from './assets/dball.webp';
 
 /* ------------------------------------------------------------------ */
 /* Infos de contact                                                    */
@@ -692,11 +692,11 @@ function ContactSection({ ready }: { ready: boolean }) {
           className="relative rounded-xl md:rounded-2xl overflow-hidden min-h-[480px] md:min-h-0 bg-stone-900"
         >
           <img
-            src={salleImg}
-            alt="Teddy soulève une barre au-dessus de sa tête dans une salle de CrossFit"
+            src={dballImg}
+            alt="Teddy en compétition, une D-ball de 40 kg dans les bras"
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-[50%_20%]"
+            className="absolute inset-0 w-full h-full object-cover object-[50%_25%]"
           />
           <div className="absolute bottom-3 left-3 right-3 md:bottom-5 md:left-5 md:right-5 flex gap-1.5 md:gap-2">
             <a
