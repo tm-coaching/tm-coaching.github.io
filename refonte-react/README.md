@@ -11,13 +11,16 @@ le coach et les formules, puis un écran « Appelle-moi » avec le numéro en tr
 Le défilement se cale sur chaque section. Plus de FormSubmit : la routine des RDV n'a plus rien à lire,
 et la CSP n'a plus besoin de formsubmit.co.
 
-**Pas en ligne** : le site en ligne reste `index.html` à la racine du dépôt (branche `main`).
+**En ligne depuis le 2026-12-14** (feu vert de Teddy) : la racine du dépôt (branche `main`) sert cette version.
+L'ancien site (crème/rose-violet, Montserrat) reste dans l'historique git (dernier commit : c503de8).
 
 - `npm install` puis `npm run dev` pour travailler.
 - `npm run build:apercu && node scripts/make-apercu.mjs apercu.html` : aperçu en un seul fichier HTML.
-- `npm run build` : version à publier (dossier `dist/`, fichiers dans `dist/app/`).
+- Publier : `npm run build && node scripts/make-prod.mjs`. Le script écrit `../index.html`
+  (balises SEO : canonical, Open Graph, `msvalidate.01` de Bing, données structurées sans prix, CSP),
+  remplace `../app/` et met la date du jour dans `../sitemap.xml`. Puis commit et push sur `main`.
 
-Avant de publier à la place du site actuel : reprendre les balises de `index.html` (canonical, Open Graph,
-`msvalidate.01` de Bing, CSP avec formsubmit.co, données structurées), garder `google63478bbdf2082c56.html`,
-le fichier IndexNow, `mentions-legales.html`, `404.html`, `sitemap.xml`, `robots.txt`.
+Ne jamais supprimer à la racine : `google63478bbdf2082c56.html`, le fichier IndexNow
+`de04e3385ec26c4988ff7fd33018730a.txt`, `mentions-legales.html`, `404.html`, `robots.txt`,
+`og-image.jpg`, `apple-touch-icon.png`, `assets/` (police et style des pages annexes).
 Pas de formulaire : on contacte Teddy par téléphone, WhatsApp ou email.
