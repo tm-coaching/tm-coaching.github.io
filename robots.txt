@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /refonte-react/
 
-Sitemap: https://tm-coaching.github.io/sitemap.xml
+Sitemap: https://tmcoaching06.fr/sitemap.xml
