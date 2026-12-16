@@ -23,7 +23,7 @@ const js = built.match(/<script type="module" crossorigin src="\.\/(app\/[^"]+\.
 const css = built.match(/<link rel="stylesheet" crossorigin href="\.\/(app\/[^"]+\.css)">/)?.[1];
 if (!js || !css) throw new Error('Fichiers JS/CSS introuvables dans dist/index.html');
 
-const SITE = 'https://tm-coaching.github.io/';
+const SITE = 'https://tmcoaching06.fr/';
 const title = 'Teddy Malbranque — Coach sportif à Mouans-Sartoux et en ligne | TM Coaching';
 const description =
   'Teddy Malbranque, coach sportif diplômé BPJEPS : coaching en studio à Mouans-Sartoux (O2GAM Training) et coaching en ligne. Aussi à domicile dans le 06.';

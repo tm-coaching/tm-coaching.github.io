@@ -15,7 +15,7 @@ const WHATSAPP =
 const EMAIL = 'TMcoaching4@gmail.com';
 const INSTAGRAM = 'https://instagram.com/ted.mlb';
 const GOOGLE_REVIEW = 'https://g.page/r/CeOK8ReADjn1ECE/review';
-const LEGAL = 'https://tm-coaching.github.io/mentions-legales.html';
+const LEGAL = 'https://tmcoaching06.fr/mentions-legales.html';
 const NAV_LINKS = [
   { href: '#accueil', label: 'Accueil' },
   { href: '#coach', label: 'Le coach' },
