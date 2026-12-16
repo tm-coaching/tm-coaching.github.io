@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, MouseEvent as ReactMouseEvent, RefObject } from 'react';
-import heroImg from './assets/hero.webp';
+import heroImg from './assets/hero-full.webp';
 import coachImg from './assets/coach.webp';
 import dballImg from './assets/dball.webp';
 
@@ -49,14 +49,8 @@ type Focal = {
   zoom?: number;
   anchor?: { img: [number, number]; card: number; at: [number, number] };
 };
-/* Visage de Teddy dans la photo d'accueil, et Teddy (en rouge) dans la photo de séance. */
-const HERO_FACE: [number, number] = [0.46, 0.52];
+/* Teddy (en rouge) dans la photo de séance. */
 const COACH_TEDDY: [number, number] = [0.85, 0.58];
-/* Visage en haut de la grande carte (recadré le 2026-12-16 à la demande de Teddy) : on voit ses bras et ses mains sur la barre. */
-const HERO_FOCAL: Record<'mobile' | 'desktop', Focal> = {
-  mobile: { x: 0.5, y: 0.2, zoom: 1.3, anchor: { img: HERO_FACE, card: HERO_CARD, at: [0.5, 0.3] } },
-  desktop: { x: 0.5, y: 0.48, zoom: 1, anchor: { img: HERO_FACE, card: HERO_CARD, at: [0.5, 0.2] } },
-};
 const COACH_FOCAL: Record<'mobile' | 'desktop', Focal> = {
   mobile: { x: 0.96, y: 1, zoom: 1.45, anchor: { img: COACH_TEDDY, card: 1, at: [0.5, 0.5] } },
   desktop: { x: 0.5, y: 0.76, zoom: 1, anchor: { img: COACH_TEDDY, card: 1, at: [0.62, 0.55] } },
@@ -520,37 +514,44 @@ function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => void }) 
 /* Section 1 : accueil                                                 */
 /* ------------------------------------------------------------------ */
 
-function HeroSection({ ready, isMobile }: { ready: boolean; isMobile: boolean }) {
+function HeroSection({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement | null>(null);
-  const mosaic = useMosaic(ref, heroImg, HERO_CARD + 1, isMobile ? HERO_FOCAL.mobile : HERO_FOCAL.desktop);
   const reveal = useStaggeredReveal(ref, HERO_CARD + 1, 0.15, ready);
   return (
     <section
       id="accueil"
       ref={ref}
-      style={mosaic.rootStyle}
       className={`relative h-svh min-h-[560px] w-full overflow-hidden flex flex-col pt-24 px-3 md:px-5 pb-1.5 md:pb-2 gap-1.5 md:gap-2 ${SNAP}`}
     >
       {FEATURES.map((feature, i) => (
         <a
           key={feature.label}
           href={feature.href}
-          ref={mosaic.cardRefs[i]}
-          style={feature.highlight ? { backgroundColor: '#000', ...reveal[i] } : { ...mosaic.styles[i], ...reveal[i] }}
-          className="group w-full h-14 md:h-20 shrink-0 rounded-xl md:rounded-2xl overflow-hidden relative flex items-center justify-center"
+          style={reveal[i]}
+          className="group w-full h-14 md:h-20 shrink-0 rounded-xl md:rounded-2xl overflow-hidden relative flex items-center justify-center bg-black"
         >
-          {!feature.highlight && <Shade variant="flat" />}
-          <span className={`relative text-lg md:text-3xl font-bold text-white`}>
-            {feature.label}
-          </span>
+          <span className="relative text-lg md:text-3xl font-bold text-white">{feature.label}</span>
         </a>
       ))}
 
+      {/* Photo du bar muscle-up en entier (de la tête aux pieds, avec la barre), demandée par Teddy le 2026-12-16.
+          Téléphone : elle remplit la carte. Ordinateur : elle tient sur toute la hauteur, à droite, et se fond
+          dans le noir à gauche, sous « Coach sportif ». */}
       <div
-        ref={mosaic.cardRefs[HERO_CARD]}
-        style={{ ...mosaic.styles[HERO_CARD], ...reveal[HERO_CARD] }}
-        className="w-full flex-1 min-h-0 rounded-xl md:rounded-2xl overflow-hidden relative"
+        style={reveal[HERO_CARD]}
+        className="w-full flex-1 min-h-0 rounded-xl md:rounded-2xl overflow-hidden relative bg-black"
       >
+        <div className="absolute inset-0 md:left-auto">
+          <img
+            src={heroImg}
+            alt="Teddy Malbranque en bar muscle-up"
+            className="block h-full w-full object-cover object-bottom md:w-auto md:max-w-none"
+          />
+          <span
+            aria-hidden="true"
+            className="hidden md:block absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-black to-transparent"
+          />
+        </div>
         <Shade variant="bottom" />
         <div className="absolute bottom-4 left-4 md:bottom-8 md:left-7 text-white">
           <h1 className="text-[length:clamp(3rem,min(11vw,17vh),11rem)] font-bold leading-[0.79] tracking-tight">
@@ -891,7 +892,7 @@ export default function App() {
       <Navbar open={menuOpen} onToggle={toggleMenu} />
       <MenuOverlay open={menuOpen} onClose={closeMenu} />
       <main>
-        <HeroSection ready={ready} isMobile={isMobile} />
+        <HeroSection ready={ready} />
         <CoachSection ready={ready} isMobile={isMobile} />
         <ContactSection ready={ready} />
       </main>
