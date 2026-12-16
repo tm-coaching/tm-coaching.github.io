@@ -24,18 +24,18 @@ const css = built.match(/<link rel="stylesheet" crossorigin href="\.\/(app\/[^"]
 if (!js || !css) throw new Error('Fichiers JS/CSS introuvables dans dist/index.html');
 
 const SITE = 'https://tm-coaching.github.io/';
-const title = 'Teddy Malbranque — Coach sportif 06 | TM Coaching Cannes, Mandelieu, Grasse';
+const title = 'Teddy Malbranque — Coach sportif à Mouans-Sartoux et en ligne | TM Coaching';
 const description =
-  'Teddy Malbranque, coach sportif diplômé BPJEPS dans le 06. Coaching en studio, à domicile et suivi à distance, à Cannes, Mandelieu, Grasse, Antibes, Nice et Saint-Raphaël.';
-const ogTitle = 'Teddy Malbranque — TM Coaching, coach sportif dans les Alpes-Maritimes (06)';
+  'Teddy Malbranque, coach sportif diplômé BPJEPS : coaching en studio à Mouans-Sartoux (O2GAM Training) et coaching en ligne. Aussi à domicile dans le 06.';
+const ogTitle = 'Teddy Malbranque — TM Coaching, coach sportif en studio et en ligne';
 const ogDescription =
-  'Coaching en studio, à domicile ou à distance dans les Alpes-Maritimes et l’est du Var. Appelle-moi au 06 62 25 11 09.';
+  'Coaching en studio à Mouans-Sartoux et coaching en ligne. Appelle-moi au 06 62 25 11 09.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SportsActivityLocation',
   name: 'TM Coaching — Teddy Malbranque, coach sportif',
-  description: 'Coach sportif diplômé BPJEPS dans les Alpes-Maritimes : coaching en studio, à domicile et suivi à distance.',
+  description: 'Coach sportif diplômé BPJEPS : coaching en studio à Mouans-Sartoux (O2GAM Training) et coaching en ligne, aussi à domicile dans les Alpes-Maritimes.',
   founder: {
     '@type': 'Person',
     name: 'Teddy Malbranque',
@@ -53,7 +53,7 @@ const jsonLd = {
     addressCountry: 'FR',
   },
   areaServed: [
-    'Alpes-Maritimes', 'Cannes', 'Mandelieu-la-Napoule', 'Le Cannet', 'Pégomas', 'Grasse', 'Mougins',
+    'Alpes-Maritimes', 'Mouans-Sartoux', 'Cannes', 'Mandelieu-la-Napoule', 'Le Cannet', 'Pégomas', 'Grasse', 'Mougins',
     'Antibes', 'Valbonne', 'Nice', 'Cagnes-sur-Mer', 'Vallauris', 'Saint-Raphaël', 'Fréjus', 'Théoule-sur-Mer',
   ],
   url: SITE,
@@ -107,7 +107,7 @@ ${JSON.stringify(jsonLd)}
 <div id="root"></div>
 <noscript>
 <h1>Teddy Malbranque, coach sportif dans le 06</h1>
-<p>Coaching en studio, à domicile et suivi à distance, dans les Alpes-Maritimes et l’est du Var. Coach sportif diplômé BPJEPS.</p>
+<p>Coaching en studio à Mouans-Sartoux (O2GAM Training) et coaching en ligne. Aussi à domicile dans le 06. Coach sportif diplômé BPJEPS.</p>
 <p>Appelle-moi : <a href="tel:+33662251109">06 62 25 11 09</a> · <a href="https://wa.me/33662251109">WhatsApp</a> · <a href="mailto:TMcoaching4@gmail.com">TMcoaching4@gmail.com</a></p>
 <p><a href="mentions-legales.html">Mentions légales</a></p>
 </noscript>

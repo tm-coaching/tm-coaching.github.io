@@ -23,15 +23,19 @@ const NAV_LINKS = [
   { href: '#contact', label: 'Contact' },
 ];
 
-/* highlight : barre en noir, mise en avant (le studio, demande de Teddy le 2026-12-16). */
+/* Les deux offres mises en avant (Teddy, 2026-12-16) : le studio et le coaching en ligne.
+   highlight : barre en noir au lieu de la photo. Le domicile est seulement mentionné (carte « Moi, c'est Teddy »). */
 const FEATURES = [
   { label: 'Coaching en studio', href: '#formules', highlight: true },
-  { label: 'Coaching à domicile', href: '#formules', highlight: false },
-  { label: 'Suivi à distance', href: '#formules', highlight: false },
+  { label: 'Coaching en ligne', href: '#formules', highlight: true },
 ];
+/* Numéro de la grande carte photo de l'accueil, après les barres. */
+const HERO_CARD = FEATURES.length;
+const STUDIO_NAME = 'O2GAM Training';
+const STUDIO_TOWN = 'Mouans-Sartoux';
 
 /* Chaque formule mène à l'écran « Appelle-moi ». */
-const SERVICES = ['Coaching\nen studio', 'Coaching\nà domicile', 'Suivi à\ndistance', 'Séance\ndécouverte'];
+const SERVICES = ['Coaching\nen studio', 'Coaching\nen ligne', 'Séance\ndécouverte'];
 /* Carte mise en avant au départ : le coaching en studio. */
 const DEFAULT_SERVICE = 0;
 
@@ -48,10 +52,10 @@ type Focal = {
 /* Visage de Teddy dans la photo d'accueil, et Teddy (en rouge) dans la photo de séance. */
 const HERO_FACE: [number, number] = [0.46, 0.52];
 const COACH_TEDDY: [number, number] = [0.85, 0.58];
-/* Visage au milieu de la grande carte, dans le haut : on voit Teddy jusqu'à la taille, les bras sur la barre. */
+/* Visage en haut de la grande carte (recadré le 2026-12-16 à la demande de Teddy) : on voit ses bras et ses mains sur la barre. */
 const HERO_FOCAL: Record<'mobile' | 'desktop', Focal> = {
-  mobile: { x: 0.5, y: 0.2, zoom: 1.3, anchor: { img: HERO_FACE, card: 3, at: [0.5, 0.3] } },
-  desktop: { x: 0.5, y: 0.48, zoom: 1, anchor: { img: HERO_FACE, card: 3, at: [0.5, 0.26] } },
+  mobile: { x: 0.5, y: 0.2, zoom: 1.3, anchor: { img: HERO_FACE, card: HERO_CARD, at: [0.5, 0.3] } },
+  desktop: { x: 0.5, y: 0.48, zoom: 1, anchor: { img: HERO_FACE, card: HERO_CARD, at: [0.5, 0.2] } },
 };
 const COACH_FOCAL: Record<'mobile' | 'desktop', Focal> = {
   mobile: { x: 0.96, y: 1, zoom: 1.45, anchor: { img: COACH_TEDDY, card: 1, at: [0.5, 0.5] } },
@@ -518,8 +522,8 @@ function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => void }) 
 
 function HeroSection({ ready, isMobile }: { ready: boolean; isMobile: boolean }) {
   const ref = useRef<HTMLElement | null>(null);
-  const mosaic = useMosaic(ref, heroImg, 4, isMobile ? HERO_FOCAL.mobile : HERO_FOCAL.desktop);
-  const reveal = useStaggeredReveal(ref, 4, 0.15, ready);
+  const mosaic = useMosaic(ref, heroImg, HERO_CARD + 1, isMobile ? HERO_FOCAL.mobile : HERO_FOCAL.desktop);
+  const reveal = useStaggeredReveal(ref, HERO_CARD + 1, 0.15, ready);
   return (
     <section
       id="accueil"
@@ -543,8 +547,8 @@ function HeroSection({ ready, isMobile }: { ready: boolean; isMobile: boolean })
       ))}
 
       <div
-        ref={mosaic.cardRefs[3]}
-        style={{ ...mosaic.styles[3], ...reveal[3] }}
+        ref={mosaic.cardRefs[HERO_CARD]}
+        style={{ ...mosaic.styles[HERO_CARD], ...reveal[HERO_CARD] }}
         className="w-full flex-1 min-h-0 rounded-xl md:rounded-2xl overflow-hidden relative"
       >
         <Shade variant="bottom" />
@@ -553,7 +557,7 @@ function HeroSection({ ready, isMobile }: { ready: boolean; isMobile: boolean })
             Coach
             <br />
             sportif
-            <span className="sr-only"> en studio, à domicile et à distance, diplômé BPJEPS, dans le 06 et l’est du Var</span>
+            <span className="sr-only"> en studio à {STUDIO_TOWN} et en ligne, aussi à domicile, diplômé BPJEPS, dans le 06 et l’est du Var</span>
           </h1>
         </div>
       </div>
@@ -584,7 +588,9 @@ function CoachSection({ ready, isMobile }: { ready: boolean; isMobile: boolean }
           <Shade variant="top" />
           <div className="relative text-white max-w-md">
             <h2 className="text-2xl md:text-3xl font-bold">Moi, c’est Teddy.</h2>
-            <p className="mt-2 text-xs md:text-sm font-semibold leading-5 text-white/85">Coach sportif diplômé BPJEPS.</p>
+            <p className="mt-2 text-xs md:text-sm font-semibold leading-5 text-white/85">
+              Coach sportif diplômé BPJEPS. Je me déplace aussi à domicile dans le 06.
+            </p>
           </div>
         </div>
 
@@ -609,10 +615,11 @@ function CoachSection({ ready, isMobile }: { ready: boolean; isMobile: boolean }
         >
           <Shade variant="bottom" />
           <h2 className="relative text-[clamp(3rem,7vw,6rem)] font-bold leading-[0.9] tracking-tight text-white">
-            Tout <br className="md:hidden" />
-            le 06
+            Mouans-
+            <br />
+            Sartoux
           </h2>
-          <p className="relative mt-3 text-xs md:text-sm font-semibold text-white/90">Et l’est du Var.</p>
+          <p className="relative mt-3 text-xs md:text-sm font-semibold text-white/90">Au studio {STUDIO_NAME}.</p>
         </div>
 
         <div
