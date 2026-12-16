@@ -29,7 +29,7 @@ const description =
   'Teddy Malbranque, coach sportif diplômé BPJEPS : coaching en studio à Mouans-Sartoux (O2GAM Training) et coaching en ligne. Aussi à domicile dans le 06.';
 const ogTitle = 'Teddy Malbranque — TM Coaching, coach sportif en studio et en ligne';
 const ogDescription =
-  'Coaching en studio à Mouans-Sartoux et coaching en ligne. Appelle-moi au 06 62 25 11 09.';
+  'Coaching en studio à Mouans-Sartoux et coaching en ligne. Appelez-moi au 06 62 25 11 09.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -109,7 +109,7 @@ ${JSON.stringify(jsonLd)}
 <noscript>
 <h1>Teddy Malbranque, coach sportif dans le 06</h1>
 <p>Coaching en studio à Mouans-Sartoux (O2GAM Training) et coaching en ligne. Aussi à domicile dans le 06. Coach sportif diplômé BPJEPS.</p>
-<p>Appelle-moi : <a href="tel:+33662251109">06 62 25 11 09</a> · <a href="https://wa.me/33662251109">WhatsApp</a> · <a href="mailto:TMcoaching4@gmail.com">TMcoaching4@gmail.com</a></p>
+<p>Appelez-moi : <a href="tel:+33662251109">06 62 25 11 09</a> · <a href="https://wa.me/33662251109">WhatsApp</a> · <a href="mailto:TMcoaching4@gmail.com">TMcoaching4@gmail.com</a></p>
 <p><a href="mentions-legales.html">Mentions légales</a></p>
 </noscript>
 </body>

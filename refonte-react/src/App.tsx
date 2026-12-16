@@ -46,7 +46,7 @@ const HERO_CARD = FEATURES.length;
 const STUDIO_NAME = "O2GAM Training";
 const STUDIO_TOWN = "Mouans-Sartoux";
 
-/* Chaque formule mène à l'écran « Appelle-moi ». Une phrase explique chacune (pas de prix : choix de Teddy). */
+/* Chaque formule mène à l'écran « Appelez-moi ». Une phrase explique chacune (pas de prix : choix de Teddy). */
 const SERVICES = [
   {
     title: "Coaching\nen studio",
@@ -54,18 +54,18 @@ const SERVICES = [
   },
   {
     title: "Coaching\nen ligne",
-    text: "Ton programme sur mesure, de 2 à 5 séances par semaine, avec un suivi régulier à distance.",
+    text: "Votre programme sur mesure, de 2 à 5 séances par semaine, avec un suivi régulier à distance.",
   },
   {
     title: "Séance\ndécouverte",
-    text: "On fait le point sur ton niveau et tes objectifs, et on s’entraîne ensemble.",
+    text: "On fait le point sur votre niveau et vos objectifs, et on s’entraîne ensemble.",
   },
 ];
-/* Comment ça se passe, en trois phrases (écran « Appelle-moi »). */
+/* Comment ça se passe, en trois phrases (écran « Appelez-moi »). */
 const STEPS = [
-  "On s’appelle pour parler de tes objectifs.",
-  "Séance découverte pour faire le point sur ton niveau.",
-  "Ton programme, au studio ou en ligne, avec un suivi régulier.",
+  "On s’appelle pour parler de vos objectifs.",
+  "Séance découverte pour faire le point sur votre niveau.",
+  "Votre programme, au studio ou en ligne, avec un suivi régulier.",
 ];
 /* Villes proches du studio, citées dans le pied de page (référencement local). */
 const NEARBY = "Mouans-Sartoux, Mougins, Grasse, Cannes, Pégomas, Mandelieu";
@@ -759,7 +759,7 @@ function HeroSection({ ready }: { ready: boolean }) {
             </span>
           </h1>
           <p className="mt-3 md:mt-5 max-w-[30ch] md:max-w-md text-sm md:text-lg font-semibold leading-snug text-white/90">
-            Je t’aide à te remettre en forme ou à passer un cap, au studio à{" "}
+            Je vous aide à vous remettre en forme ou à passer un cap, au studio à{" "}
             {STUDIO_TOWN} ou en ligne.
           </p>
         </div>
@@ -824,7 +824,7 @@ function CoachSection({
           <Shade variant="bottom" />
           <div className="absolute bottom-[76px] left-5 right-5 md:bottom-24 md:left-7 md:right-auto md:max-w-[420px] text-white">
             <p className="text-xl md:text-3xl font-bold leading-tight md:leading-tight">
-              Tu veux te remettre au sport ou passer un cap&nbsp;?
+              Vous voulez vous remettre au sport ou passer un cap&nbsp;?
             </p>
           </div>
           <a
@@ -955,7 +955,7 @@ function EmailCard() {
       <ArrowCircle tone="light" className="self-end" />
       <span className="block">
         <span className="block text-lg md:text-2xl font-bold leading-tight md:leading-tight">
-          Écris-moi
+          Écrivez-moi
           <br />
           par email
         </span>
@@ -993,12 +993,12 @@ function ContactSection({ ready }: { ready: boolean }) {
         >
           <div>
             <h2 className="text-[clamp(3rem,7vw,6.5rem)] font-bold leading-[0.95] tracking-tight">
-              Appelle-
+              Appelez-
               <br />
               moi
             </h2>
             <p className="mt-4 md:mt-6 text-sm md:text-base font-semibold text-white/80">
-              On en parle et on fixe ta première séance.
+              On en parle et on fixe votre première séance.
             </p>
             <h3 className="mt-8 md:mt-10 text-sm md:text-base font-bold">
               Comment ça se passe
@@ -1039,7 +1039,7 @@ function ContactSection({ ready }: { ready: boolean }) {
             >
               <ArrowCircle className="self-end" />
               <span className="block text-lg md:text-2xl font-bold leading-tight md:leading-tight">
-                Écris-moi
+                Écrivez-moi
                 <br />
                 sur WhatsApp
               </span>
@@ -1085,7 +1085,7 @@ function Footer() {
           rel="noopener noreferrer"
           className={link}
         >
-          Laisse-moi un avis
+          Laissez-moi un avis
         </a>
         <a href={LEGAL} className={link}>
           Mentions légales
