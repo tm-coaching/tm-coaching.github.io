@@ -1,19 +1,33 @@
-@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/montserrat.woff2) format('woff2');}
-:root{--cream:#F5F1E8;--card:#FBF9F4;--ink:#16131C;--muted:#5F5868;--line:rgba(22,19,28,.12);--grad:linear-gradient(120deg,#33C8FF,#7A2CF0 45%,#FF2D95);}
+/* Pages annexes (mentions légales, 404) au style du site : noir et blanc, police Open Sauce One (licence SIL OFL 1.1). */
+@font-face{font-family:'Open Sauce One';font-weight:500;font-display:swap;src:url(fonts/open-sauce-one-medium.woff2) format('woff2');}
+@font-face{font-family:'Open Sauce One';font-weight:600;font-display:swap;src:url(fonts/open-sauce-one-semibold.woff2) format('woff2');}
+@font-face{font-family:'Open Sauce One';font-weight:700;font-display:swap;src:url(fonts/open-sauce-one-bold.woff2) format('woff2');}
+@font-face{font-family:'Open Sauce One';font-weight:800;font-display:swap;src:url(fonts/open-sauce-one-extrabold.woff2) format('woff2');}
+:root{--ink:#000;--muted:#666;--line:#e5e5e5;}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:15.5px;}
-.bar{height:5px;background:var(--grad);}
-header{max-width:820px;margin:0 auto;padding:22px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;}
-.brand{font-weight:900;font-size:20px;text-decoration:none;color:var(--ink);letter-spacing:-.01em;}
-.brand small{font-size:11px;font-weight:700;letter-spacing:.2em;margin-left:4px;color:var(--muted);}
-.back{font-weight:700;font-size:14px;color:var(--ink);}
-main{max-width:820px;margin:0 auto;padding:30px 20px 60px;}
-h1{font-size:clamp(28px,5vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-bottom:10px;}
-h2{font-size:21px;font-weight:800;margin:38px 0 10px;padding-top:6px;scroll-margin-top:20px;}
-h3{font-size:16px;font-weight:800;margin:20px 0 6px;}
+body{font-family:'Open Sauce One',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.6;font-size:15.5px;font-weight:500;}
+header{max-width:820px;margin:0 auto;padding:16px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.back{font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;padding:10px 18px;border:1px solid var(--ink);border-radius:999px;transition:background .2s,color .2s;}
+.back:hover{background:var(--ink);color:#fff;}
+/* Logo : même dessin que sur la carte de visite et le site. */
+.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-size:28px;color:var(--ink);text-decoration:none;}
+.logo .tm{font-weight:800;letter-spacing:-.033em;}
+.logo .bb{display:flex;align-items:center;margin:.2em 0;}
+.logo .p1,.logo .p2{border-radius:.035em;background:currentColor;}
+.logo .p1{width:.154em;height:.431em;}
+.logo .p2{width:.1em;height:.3em;}
+.logo .l{margin-left:.035em;}.logo .r{margin-right:.035em;}
+.logo .bar{width:1.846em;height:.085em;background:url(bois.webp) center/cover;}
+.logo .co{font-weight:600;font-size:.246em;letter-spacing:.47em;padding-left:.47em;}
+main{max-width:820px;margin:0 auto;padding:40px 20px 60px;}
+h1{font-size:clamp(34px,6vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-bottom:12px;}
+h2{font-size:24px;font-weight:700;letter-spacing:-.01em;margin:48px 0 8px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:20px;}
+h3{font-size:16px;font-weight:700;margin:22px 0 6px;}
 p,ul{margin-bottom:10px;}ul{padding-left:20px;}
-a{color:#7A2CF0;}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:18px;}
+strong{font-weight:700;}
+a{color:var(--ink);text-underline-offset:3px;}
+.card{margin-top:8px;}
 .muted{color:var(--muted);font-size:13.5px;}
-.btn{display:inline-block;margin-top:22px;padding:14px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;text-decoration:none;}
+.btn{display:inline-block;margin-top:28px;padding:15px 26px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;}
+.btn:hover{background:#333;}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px;}
