@@ -3,6 +3,7 @@ import type { CSSProperties, MouseEvent as ReactMouseEvent, RefObject } from 're
 import heroImg from './assets/hero-full.webp';
 import coachImg from './assets/coach.webp';
 import dballImg from './assets/dball.webp';
+import woodImg from './assets/bois.webp';
 
 /* ------------------------------------------------------------------ */
 /* Infos de contact                                                    */
@@ -406,6 +407,39 @@ function Splash({ onExitStart, onDone }: { onExitStart: () => void; onDone: () =
 }
 
 /* ------------------------------------------------------------------ */
+/* Logo (celui de la carte de visite, 2026-12-16)                      */
+/* ------------------------------------------------------------------ */
+
+/* « TM », petite barre de muscu à barre en bois, « COACHING » espacé.
+   Mêmes proportions que sur la carte ; la taille suit la taille de police. */
+function Logo({ className = '' }: { className?: string }) {
+  const plate = (w: number, h: number, side?: 'left' | 'right'): CSSProperties => ({
+    width: `${w}em`,
+    height: `${h}em`,
+    borderRadius: '0.035em',
+    background: 'currentColor',
+    ...(side === 'left' ? { marginLeft: '0.035em' } : side === 'right' ? { marginRight: '0.035em' } : {}),
+  });
+  return (
+    <span aria-hidden="true" className={`inline-flex flex-col items-center leading-none select-none ${className}`}>
+      <span className="font-extrabold" style={{ letterSpacing: '-0.033em' }}>
+        TM
+      </span>
+      <span className="flex items-center" style={{ margin: '0.2em 0' }}>
+        <span style={plate(0.154, 0.431)} />
+        <span style={plate(0.1, 0.3, 'left')} />
+        <span style={{ width: '1.846em', height: '0.085em', background: `url(${woodImg}) center / cover` }} />
+        <span style={plate(0.1, 0.3, 'right')} />
+        <span style={plate(0.154, 0.431)} />
+      </span>
+      <span className="font-semibold" style={{ fontSize: '0.246em', letterSpacing: '0.47em', paddingLeft: '0.47em' }}>
+        COACHING
+      </span>
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Barre du haut et menu                                               */
 /* ------------------------------------------------------------------ */
 
@@ -415,12 +449,8 @@ function Navbar({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const bar = `absolute h-0.5 w-6 bg-black rounded-full transition-all duration-300 ${MENU_EASE}`;
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-6 py-2 md:py-3 bg-white/80 backdrop-blur-md">
-      <a href="#accueil" className="flex flex-col">
-        <span className="text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-none md:leading-none">TM</span>
-        <span className="text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-none md:leading-none -mt-0.5 md:-mt-1">
-          Coaching
-        </span>
-        <span className="text-[8px] md:text-[9px] font-medium leading-none mt-1.5 md:mt-2">Coach sportif dans le 06</span>
+      <a href="#accueil" aria-label="TM Coaching, retour à l’accueil">
+        <Logo className="text-[26px] md:text-[32px]" />
       </a>
 
       <div className="hidden md:block">
