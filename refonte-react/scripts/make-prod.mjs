@@ -87,6 +87,7 @@ const html = `<!DOCTYPE html>
 <meta property="og:description" content="${ogDescription}">
 <link rel="canonical" href="${SITE}">
 <meta name="msvalidate.01" content="EA259410F6A9F4A74F817505472AAB1F" />
+<meta name="msvalidate.01" content="E653B3EFA2D84D73F88755AB47736881" />
 <meta property="og:url" content="${SITE}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
