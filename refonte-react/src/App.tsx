@@ -667,6 +667,71 @@ function CoachSection({ ready, isMobile }: { ready: boolean; isMobile: boolean }
 /* Section 3 : me contacter (pas de formulaire : on m'appelle)         */
 /* ------------------------------------------------------------------ */
 
+/* Copie un texte dans le presse-papiers (avec une méthode de secours quand l'API est bloquée). */
+function copyText(text: string) {
+  const fallback = () => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand('copy');
+    } catch {
+      /* rien à faire : l'adresse reste affichée sur le bouton */
+    }
+    area.remove();
+  };
+  const policy = (document as Document & { featurePolicy?: { allowsFeature: (f: string) => boolean } }).featurePolicy;
+  const blocked = policy ? !policy.allowsFeature('clipboard-write') : false;
+  if (navigator.clipboard?.writeText && !blocked) navigator.clipboard.writeText(text).catch(fallback);
+  else fallback();
+}
+
+/* Le lien mailto ne fait rien quand l'ordinateur n'a pas de logiciel de mail réglé
+   (ou dans une page intégrée) : on affiche l'adresse, on la copie au clic et on ouvre le mail dans un nouvel onglet. */
+function EmailCard() {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const id = window.setTimeout(() => setCopied(false), 2500);
+    return () => window.clearTimeout(id);
+  }, [copied]);
+  return (
+    <a
+      href={`mailto:${EMAIL}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => {
+        copyText(EMAIL);
+        setCopied(true);
+      }}
+      className="group flex-1 min-w-0 h-36 md:h-44 bg-white/20 backdrop-blur-xl rounded-xl md:rounded-2xl p-4 md:p-6 flex flex-col justify-between text-white"
+    >
+      <ArrowCircle tone="light" className="self-end" />
+      <span className="block">
+        <span className="block text-lg md:text-2xl font-bold leading-tight md:leading-tight">
+          Écris-moi
+          <br />
+          par email
+        </span>
+        <span aria-live="polite" className="mt-1 block text-[11px] leading-snug md:text-sm font-semibold text-white/85">
+          {copied ? (
+            'Adresse copiée'
+          ) : (
+            <>
+              {EMAIL.split('@')[0]}
+              <wbr />@{EMAIL.split('@')[1]}
+            </>
+          )}
+        </span>
+      </span>
+    </a>
+  );
+}
+
 function ContactSection({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement | null>(null);
   const reveal = useStaggeredReveal(ref, 2, 0.15, ready);
@@ -713,7 +778,7 @@ function ContactSection({ ready }: { ready: boolean }) {
               href={WHATSAPP}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex-1 h-32 md:h-44 bg-white rounded-xl md:rounded-2xl p-4 md:p-6 flex flex-col justify-between"
+              className="group flex-1 min-w-0 h-36 md:h-44 bg-white rounded-xl md:rounded-2xl p-4 md:p-6 flex flex-col justify-between"
             >
               <ArrowCircle className="self-end" />
               <span className="block text-lg md:text-2xl font-bold leading-tight md:leading-tight">
@@ -722,17 +787,7 @@ function ContactSection({ ready }: { ready: boolean }) {
                 sur WhatsApp
               </span>
             </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="group flex-1 h-32 md:h-44 bg-white/20 backdrop-blur-xl rounded-xl md:rounded-2xl p-4 md:p-6 flex flex-col justify-between text-white"
-            >
-              <ArrowCircle tone="light" className="self-end" />
-              <span className="block text-lg md:text-2xl font-bold leading-tight md:leading-tight">
-                Écris-moi
-                <br />
-                par email
-              </span>
-            </a>
+            <EmailCard />
           </div>
         </div>
       </div>
@@ -751,7 +806,7 @@ function Footer() {
         <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className={link}>
           Instagram
         </a>
-        <a href={`mailto:${EMAIL}`} className={link}>
+        <a href={`mailto:${EMAIL}`} target="_blank" rel="noopener noreferrer" className={link}>
           {EMAIL}
         </a>
         <a href={GOOGLE_REVIEW} target="_blank" rel="noopener noreferrer" className={link}>
