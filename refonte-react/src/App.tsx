@@ -23,16 +23,17 @@ const NAV_LINKS = [
   { href: '#contact', label: 'Contact' },
 ];
 
+/* highlight : barre en noir, mise en avant (le studio, demande de Teddy le 2026-12-16). */
 const FEATURES = [
-  { label: 'Coaching à domicile', href: '#formules' },
-  { label: 'Coaching en salle', href: '#formules' },
-  { label: 'Suivi à distance', href: '#formules' },
+  { label: 'Coaching en studio', href: '#formules', highlight: true },
+  { label: 'Coaching à domicile', href: '#formules', highlight: false },
+  { label: 'Suivi à distance', href: '#formules', highlight: false },
 ];
 
 /* Chaque formule mène à l'écran « Appelle-moi ». */
-const SERVICES = ['Coaching\nà domicile', 'Coaching\nen salle', 'Suivi à\ndistance', 'Séance\ndécouverte'];
-/* Carte mise en avant au départ : le suivi à distance. */
-const DEFAULT_SERVICE = 2;
+const SERVICES = ['Coaching\nen studio', 'Coaching\nà domicile', 'Suivi à\ndistance', 'Séance\ndécouverte'];
+/* Carte mise en avant au départ : le coaching en studio. */
+const DEFAULT_SERVICE = 0;
 
 /* Cadrage de la photo partagée par les cartes d'une section.
    x / y : partie de la photo gardée (0 = gauche/haut, 1 = droite/bas) ; zoom : agrandissement.
@@ -531,11 +532,13 @@ function HeroSection({ ready, isMobile }: { ready: boolean; isMobile: boolean })
           key={feature.label}
           href={feature.href}
           ref={mosaic.cardRefs[i]}
-          style={{ ...mosaic.styles[i], ...reveal[i] }}
+          style={feature.highlight ? { backgroundColor: '#000', ...reveal[i] } : { ...mosaic.styles[i], ...reveal[i] }}
           className="group w-full h-14 md:h-20 shrink-0 rounded-xl md:rounded-2xl overflow-hidden relative flex items-center justify-center"
         >
-          <Shade variant="flat" />
-          <span className="relative text-lg md:text-3xl font-bold text-white">{feature.label}</span>
+          {!feature.highlight && <Shade variant="flat" />}
+          <span className={`relative text-lg md:text-3xl font-bold text-white`}>
+            {feature.label}
+          </span>
         </a>
       ))}
 
@@ -550,7 +553,7 @@ function HeroSection({ ready, isMobile }: { ready: boolean; isMobile: boolean })
             Coach
             <br />
             sportif
-            <span className="sr-only"> à domicile, en salle et à distance, diplômé BPJEPS, dans le 06 et l’est du Var</span>
+            <span className="sr-only"> en studio, à domicile et à distance, diplômé BPJEPS, dans le 06 et l’est du Var</span>
           </h1>
         </div>
       </div>

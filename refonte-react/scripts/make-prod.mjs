@@ -26,16 +26,16 @@ if (!js || !css) throw new Error('Fichiers JS/CSS introuvables dans dist/index.h
 const SITE = 'https://tm-coaching.github.io/';
 const title = 'Teddy Malbranque — Coach sportif 06 | TM Coaching Cannes, Mandelieu, Grasse';
 const description =
-  'Teddy Malbranque, coach sportif diplômé BPJEPS dans le 06. Coaching à domicile, en salle et suivi à distance, à Cannes, Mandelieu, Grasse, Antibes, Nice et Saint-Raphaël.';
+  'Teddy Malbranque, coach sportif diplômé BPJEPS dans le 06. Coaching en studio, à domicile et suivi à distance, à Cannes, Mandelieu, Grasse, Antibes, Nice et Saint-Raphaël.';
 const ogTitle = 'Teddy Malbranque — TM Coaching, coach sportif dans les Alpes-Maritimes (06)';
 const ogDescription =
-  'Coaching à domicile, en salle ou à distance dans les Alpes-Maritimes et l’est du Var. Appelle-moi au 06 62 25 11 09.';
+  'Coaching en studio, à domicile ou à distance dans les Alpes-Maritimes et l’est du Var. Appelle-moi au 06 62 25 11 09.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SportsActivityLocation',
   name: 'TM Coaching — Teddy Malbranque, coach sportif',
-  description: 'Coach sportif diplômé BPJEPS dans les Alpes-Maritimes : coaching à domicile, en salle et suivi à distance.',
+  description: 'Coach sportif diplômé BPJEPS dans les Alpes-Maritimes : coaching en studio, à domicile et suivi à distance.',
   founder: {
     '@type': 'Person',
     name: 'Teddy Malbranque',
@@ -107,7 +107,7 @@ ${JSON.stringify(jsonLd)}
 <div id="root"></div>
 <noscript>
 <h1>Teddy Malbranque, coach sportif dans le 06</h1>
-<p>Coaching à domicile, en salle et suivi à distance, dans les Alpes-Maritimes et l’est du Var. Coach sportif diplômé BPJEPS.</p>
+<p>Coaching en studio, à domicile et suivi à distance, dans les Alpes-Maritimes et l’est du Var. Coach sportif diplômé BPJEPS.</p>
 <p>Appelle-moi : <a href="tel:+33662251109">06 62 25 11 09</a> · <a href="https://wa.me/33662251109">WhatsApp</a> · <a href="mailto:TMcoaching4@gmail.com">TMcoaching4@gmail.com</a></p>
 <p><a href="mentions-legales.html">Mentions légales</a></p>
 </noscript>
